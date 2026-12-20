@@ -1,13 +1,13 @@
 ﻿[Setup]
 AppName=Pusula Tarayıcı
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=Pusula
 DefaultDirName={autopf}\Pusula Tarayıcı
 DefaultGroupName=Pusula Tarayıcı
 UninstallDisplayIcon={app}\Pusula.exe
 SetupIconFile=pusula.ico
 OutputDir=Release
-OutputBaseFilename=Pusula_Kurulum_v1.0
+OutputBaseFilename=Pusula_Kurulum_v1.0.1
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -28,3 +28,4 @@ Name: "{autodesktop}\Pusula Tarayıcı"; Filename: "{app}\Pusula.exe"; Tasks: de
 
 [Run]
 Filename: "{app}\Pusula.exe"; Description: "Pusula Tarayıcı'yı şimdi başlat"; Flags: nowait postinstall skipifsilent
+

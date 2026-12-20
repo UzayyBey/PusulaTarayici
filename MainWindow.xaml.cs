@@ -226,6 +226,7 @@ namespace PusulaTarayici
             UpdateRamDisplay();
 
             RestoreSessionOrStart();
+            _ = UpdateService.CheckForUpdatesAsync(false, ShowToast);
         }
 
         private (string ActionUrl, string ParamName, string SearchTemplate) GetSearchEngineConfig()
@@ -280,6 +281,12 @@ namespace PusulaTarayici
             _settings.RestoreLastSession = RestoreSessionCheck.IsChecked == true;
             _settings.AdBlockEnabledByDefault = DefaultAdBlockCheck.IsChecked == true;
             SaveSettings();
+        }
+
+                private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+        {
+            ShowToast("🔄 Güncellemeler denetleniyor...");
+            await UpdateService.CheckForUpdatesAsync(true, ShowToast);
         }
 
         private async void ClearBrowsingData_Click(object sender, RoutedEventArgs e)
@@ -758,6 +765,7 @@ namespace PusulaTarayici
             _tabs.Clear();
             _activeTab = null;
             RestoreSessionOrStart();
+            _ = UpdateService.CheckForUpdatesAsync(false, ShowToast);
         }
 
         private void ShowToast(string message)
@@ -1666,3 +1674,4 @@ namespace PusulaTarayici
         }
     }
 }
+
